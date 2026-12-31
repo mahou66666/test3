@@ -42,7 +42,7 @@ onMounted(() => run(refresh))
   <article><h2>用户列表</h2><div class="tools"><input v-model="search" aria-label="搜索用户" placeholder="搜索用户名、昵称或邮箱"><button class="light" :disabled="busy" @click="run(refresh)">刷新</button></div>
     <div class="scroll"><table><thead><tr><th>ID</th><th>用户名 / 昵称</th><th>邮箱</th><th>操作</th></tr></thead><tbody>
       <tr v-for="row in visible" :key="row.id"><td>{{row.id}}</td><td><strong>{{row.username}}</strong><br>{{row.nickname}}</td><td>{{row.email}}</td><td><button class="link" :disabled="busy" @click="edit(row.id)">编辑</button><button class="link danger" :disabled="busy" @click="remove(row)">删除</button></td></tr>
-      <tr v-if="!visible.length"><td colspan="4">{{busy ? '加载中…' : '暂无匹配用户'}}</td></tr></tbody></table></div>
+      <tr v-if="!visible.length"><td colspan="4">{{busy ? '加载中…' : '未找到用户'}}</td></tr></tbody></table></div>
   </article>
   <article><h2>{{editing === null ? '新增用户' : '编辑用户 #'+editing}}</h2>
     <form @submit.prevent="save"><label>用户名<input v-model.trim="form.username" required maxlength="50"></label>
